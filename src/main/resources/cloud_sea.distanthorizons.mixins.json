@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "com.hatchandsoar.cloudsea.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DistantCloudLightMixin"
+  ]
+}

@@ -2,9 +2,20 @@ modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "All Rights Reserved"
 
+[[mixins]]
+config = "cloud_sea.mixins.json"
+
+[[mixins]]
+config = "cloud_sea.architectury.mixins.json"
+requiredMods = ["architectury"]
+
+[[mixins]]
+config = "cloud_sea.distanthorizons.mixins.json"
+requiredMods = ["distanthorizons"]
+
 [[mods]]
 modId = "cloud_sea"
-version = "0.4.3"
+version = "0.5.0"
 displayName = "Cloud Sea"
 authors = "Lassandriel"
 description = '''A sea of unbreakable clouds below the floating islands. Touching it carries players back to their spawn point.'''

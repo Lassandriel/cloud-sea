@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  */
 public class CloudFloorFeature extends Feature<NoneFeatureConfiguration> {
     /** Solid from here up to the noisy top; matches the world's min_y. */
-    private static final int BOTTOM_Y = -48;
+    static final int BOTTOM_Y = -48;
     /** Above this height there is never cloud. */
     static final int TOP_Y = -8;
     private static final double PUFF_STRENGTH = 0.7;

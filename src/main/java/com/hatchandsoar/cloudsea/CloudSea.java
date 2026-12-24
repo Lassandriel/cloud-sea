@@ -24,7 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * broken, nothing spawns on it, and a player who touches it is carried back
  * to their spawn point. The floor is placed by {@link CloudFloorFeature},
  * which a NeoForge biome modifier in the jar's data folder adds to every
- * overworld biome as the last decoration step.
+ * biome in the tag cloud_sea:has_cloud_floor as the last decoration step.
  */
 @Mod(CloudSea.MOD_ID)
 public final class CloudSea {
@@ -53,29 +53,38 @@ public final class CloudSea {
         BLOCKS.register(modBus);
         FEATURES.register(modBus);
         NeoForge.EVENT_BUS.addListener(CloudSea::keepMobsOffClouds);
+        NeoForge.EVENT_BUS.addListener(CloudZone::onBlockPlaced);
+        NeoForge.EVENT_BUS.addListener(CloudZone::onPlayerTick);
     }
 
     /**
      * isValidSpawn on the block only stops mobs that have a spawn placement
      * registered. Mobs without one (seen with modded chickens) may appear
      * anywhere, even in mid-air. So a natural spawn is also refused when the
-     * first thing below the position is the cloud floor.
+     * first thing below the position is the cloud floor, and in the empty space
+     * under the clouds, where the mob would only fall out of the world.
      */
     private static void keepMobsOffClouds(MobSpawnEvent.SpawnPlacementCheck event) {
         MobSpawnType type = event.getSpawnType();
         if ((type == MobSpawnType.NATURAL || type == MobSpawnType.CHUNK_GENERATION)
-                && isAboveClouds(event.getLevel(), event.getPos())) {
+                && isAboveOrBelowClouds(event.getLevel(), event.getPos())) {
             event.setResult(MobSpawnEvent.SpawnPlacementCheck.Result.FAIL);
         }
     }
 
-    private static boolean isAboveClouds(LevelReader level, BlockPos pos) {
+    private static boolean isAboveOrBelowClouds(LevelReader level, BlockPos pos) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         while (cursor.getY() > level.getMinBuildHeight()) {
             cursor.move(0, -1, 0);
             BlockState state = level.getBlockState(cursor);
             if (!state.isAir()) {
                 return state.is(CLOUD.get());
+            }
+        }
+        // Only void below. Refuse if the clouds are overhead.
+        for (int y = pos.getY() + 1; y <= CloudFloorFeature.TOP_Y; y++) {
+            if (level.getBlockState(cursor.setY(y)).is(CLOUD.get())) {
+                return true;
             }
         }
         return false;
