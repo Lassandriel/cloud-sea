@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "cloud_sea"
+version = "0.4.3"
+displayName = "Cloud Sea"
+authors = "Lassandriel"
+description = '''A sea of unbreakable clouds below the floating islands. Touching it carries players back to their spawn point.'''
+
+[[dependencies.cloud_sea]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cloud_sea]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cloud_sea]]
+modId = "mr_aetherial_islands"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

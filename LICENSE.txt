@@ -1,0 +1,4 @@
+Copyright (c) 2026 Lassandriel. All Rights Reserved.
+
+The source code is published so that everyone can see what the mod does.
+Publishing it does not grant permission to copy, modify or redistribute it.
